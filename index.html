@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuralPath AI – Smarter Solutions</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0b0f19;
+      color: #e4e8ee;
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    body.light-mode {
+      background: #f5f7fa;
+      color: #1a1f2e;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      position: relative;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #00c2ff, #6c5ce7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-links a {
+      color: #aab4c0;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .light-mode .nav-links a {
+      color: #4b5563;
+    }
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+    .light-mode .nav-links a:hover {
+      color: #0b0f19;
+    }
+    .theme-toggle {
+      background: none;
+      border: 1px solid #aab4c0;
+      color: #aab4c0;
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+    .light-mode .theme-toggle {
+      border-color: #4b5563;
+      color: #4b5563;
+    }
+    .theme-toggle:hover {
+      background: #1b2335;
+      color: #fff;
+    }
+    .light-mode .theme-toggle:hover {
+      background: #e2e8f0;
+      color: #0b0f19;
+    }
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 100;
+    }
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: #aab4c0;
+      transition: 0.3s;
+    }
+    .light-mode .hamburger span {
+      background: #4b5563;
+    }
+    /* Hero */
+    .hero {
+      padding: 100px 0 80px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, #00c2ff, #a463f2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      min-height: 1.2em;
+    }
+    .hero p {
+      font-size: 1.25rem;
+      max-width: 600px;
+      margin: 0 auto 36px;
+      color: #b0b8c4;
+    }
+    .light-mode .hero p {
+      color: #475569;
+    }
+    .btn-primary {
+      display: inline-block;
+      padding: 14px 36px;
+      background: linear-gradient(135deg, #00c2ff, #6c5ce7);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0,194,255,0.3);
+    }
+    /* Stats */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+      margin: 40px 0 60px;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 2.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #00c2ff, #6c5ce7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-label {
+      color: #929bac;
+      font-size: 0.95rem;
+    }
+    .light-mode .stat-label {
+      color: #64748b;
+    }
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 32px;
+      padding: 60px 0;
+    }
+    .feature-card {
+      background: #131b2a;
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .light-mode .feature-card {
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      background: #1b2335;
+    }
+    .light-mode .feature-card:hover {
+      background: #f1f5f9;
+    }
+    .feature-icon {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+    }
+    .feature-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+    .light-mode .feature-card h3 {
+      color: #0b0f19;
+    }
+    .feature-card p {
+      color: #929bac;
+    }
+    .light-mode .feature-card p {
+      color: #475569;
+    }
+    /* Contact form */
+    .contact-section {
+      background: linear-gradient(135deg, #0f172a, #1a233a);
+      border-radius: 24px;
+      padding: 60px 40px;
+      text-align: center;
+      margin: 60px 0 80px;
+    }
+    .light-mode .contact-section {
+      background: #ffffff;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+    }
+    .contact-section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+    }
+    .light-mode .contact-section h2 {
+      color: #0b0f19;
+    }
+    .contact-section p {
+      color: #b0b8c4;
+      max-width: 500px;
+      margin: 0 auto 32px;
+    }
+    .light-mode .contact-section p {
+      color: #475569;
+    }
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid #2d3748;
+      background: #1a233a;
+      color: #e2e8f0;
+      font-family: inherit;
+      transition: border 0.3s;
+    }
+    .light-mode .form-group input,
+    .light-mode .form-group textarea {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #0b0f19;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #00c2ff;
+    }
+    .error-msg {
+      color: #ff6b6b;
+      font-size: 0.85rem;
+      margin-top: 4px;
+      display: none;
+    }
+    .success-message {
+      display: none;
+      color: #4ade80;
+      font-weight: 600;
+      margin-top: 20px;
+    }
+    footer {
+      text-align: center;
+      padding: 32px 0;
+      color: #5c6478;
+      font-size: 0.9rem;
+      border-top: 1px solid #1c2333;
+    }
+    .light-mode footer {
+      border-top: 1px solid #e2e8f0;
+      color: #64748b;
+    }
+    /* Mobile navigation */
+    @media (max-width: 700px) {
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 70%;
+        background: #0b0f19;
+        flex-direction: column;
+        justify-content: center;
+        transition: right 0.3s;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+        z-index: 99;
+        gap: 40px;
+      }
+      .light-mode .nav-links {
+        background: #f5f7fa;
+      }
+      .nav-links.active {
+        right: 0;
+      }
+      .nav-links a {
+        font-size: 1.2rem;
+        color: #ffffff;
+      }
+      .light-mode .nav-links a {
+        color: #0b0f19;
+      }
+      .hamburger {
+        display: flex;
+      }
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+      .stats {
+        gap: 30px;
+      }
+    }
+  </style>
+</head>
+<body class="dark-mode">
+  <div class="container">
+    <header>
+      <div class="logo">NeuralPath AI</div>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" id="themeToggle">☀️ Light</button>
+      </nav>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+
+    <section class="hero" id="home">
+      <h1 id="typewriter"></h1>
+      <p>
+        Unlock the next generation of automation. NeuralPath delivers enterprise-grade AI that learns, adapts, and scales—so you can focus on what matters.
+      </p>
+      <a href="#contact" class="btn-primary">Start Free Trial</a>
+    </section>
+
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-number"><span class="count" data-target="98">0</span>%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number"><span class="count" data-target="2400">0</span>+</div>
+        <div class="stat-label">Active Users</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number"><span class="count" data-target="45">0</span>ms</div>
+        <div class="stat-label">Avg. Response Time</div>
+      </div>
+    </div>
+
+    <section class="features" id="features">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Lightning Fast</h3>
+        <p>Real-time inference that keeps your workflows moving at the speed of thought.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>Adaptive Intelligence</h3>
+        <p>Models that evolve with your data, improving accuracy over time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Privacy First</h3>
+        <p>Your data stays yours. On-premise deployment and end-to-end encryption.</p>
+      </div>
+    </section>
+
+    <div class="contact-section" id="contact">
+      <h2>Ready to transform your business?</h2>
+      <p>Join 2,000+ teams already building the future with NeuralPath AI.</p>
+      <form id="contactForm">
+        <div class="form-group">
+          <input type="text" id="name" placeholder="Your Name" />
+          <div class="error-msg" id="nameError">Please enter your name.</div>
+        </div>
+        <div class="form-group">
+          <input type="email" id="email" placeholder="Email Address" />
+          <div class="error-msg" id="emailError">Please enter a valid email.</div>
+        </div>
+        <div class="form-group">
+          <textarea id="message" rows="4" placeholder="Tell us about your project..."></textarea>
+          <div class="error-msg" id="messageError">Message cannot be empty.</div>
+        </div>
+        <button type="submit" class="btn-primary">Send Message</button>
+        <div class="success-message" id="successMessage">✅ Message sent! We'll be in touch soon.</div>
+      </form>
+    </div>
+
+    <footer>
+      © 2026 NeuralPath AI – Built with 🤖 by a DSF 2.0 participant
+    </footer>
+  </div>
+
+  <script>
+    // ---------- MOBILE MENU ----------
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+    // Close menu on link click
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // ---------- SMOOTH SCROLLING ----------
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ---------- THEME TOGGLE ----------
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('light-mode');
+      body.classList.toggle('dark-mode');
+      if (body.classList.contains('light-mode')) {
+        themeToggle.innerHTML = '🌙 Dark';
+      } else {
+        themeToggle.innerHTML = '☀️ Light';
+      }
+    });
+
+    // ---------- TYPEWRITER EFFECT ----------
+    const typewriter = document.getElementById('typewriter');
+    const text = "Build Smarter with AI";
+    let i = 0;
+    let isDeleting = false;
+    function typeEffect() {
+      if (!isDeleting) {
+        typewriter.textContent = text.substring(0, i + 1);
+        i++;
+        if (i === text.length) {
+          isDeleting = true;
+          setTimeout(typeEffect, 2000);
+          return;
+        }
+      } else {
+        typewriter.textContent = text.substring(0, i - 1);
+        i--;
+        if (i === 0) {
+          isDeleting = false;
+        }
+      }
+      const speed = isDeleting ? 50 : 100;
+      setTimeout(typeEffect, speed);
+    }
+    typeEffect();
+
+    // ---------- COUNTER ANIMATION (Intersection Observer) ----------
+    const counters = document.querySelectorAll('.count');
+    const speed = 200; // lower = faster
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counter = entry.target;
+          const target = +counter.getAttribute('data-target');
+          const updateCount = () => {
+            const count = +counter.innerText;
+            const increment = target / speed;
+            if (count < target) {
+              counter.innerText = Math.ceil(count + increment);
+              requestAnimationFrame(updateCount);
+            } else {
+              counter.innerText = target;
+            }
+          };
+          updateCount();
+          observer.unobserve(counter);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => observer.observe(counter));
+
+    // ---------- FORM VALIDATION ----------
+    const form = document.getElementById('contactForm');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const messageInput = document.getElementById('message');
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const messageError = document.getElementById('messageError');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      let isValid = true;
+
+      // Reset errors
+      nameError.style.display = 'none';
+      emailError.style.display = 'none';
+      messageError.style.display = 'none';
+      successMessage.style.display = 'none';
+
+      if (nameInput.value.trim() === '') {
+        nameError.style.display = 'block';
+        isValid = false;
+      }
+      if (!/^\S+@\S+\.\S+$/.test(emailInput.value.trim())) {
+        emailError.style.display = 'block';
+        isValid = false;
+      }
+      if (messageInput.value.trim() === '') {
+        messageError.style.display = 'block';
+        isValid = false;
+      }
+
+      if (isValid) {
+        successMessage.style.display = 'block';
+        form.reset();
+        // Hide success after 5 seconds
+        setTimeout(() => {
+          successMessage.style.display = 'none';
+        }, 5000);
+      }
+    });
+  </script>
+</body>
+</html>
